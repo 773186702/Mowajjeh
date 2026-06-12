@@ -1,9 +1,7 @@
-<div align="center"> src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+<div align="center"> 
 </div>
 
 This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/245a5299-40a4-46e2-940a-ad906e44dd64
 
 ## Run Locally
 

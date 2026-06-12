@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/ai-studio-245a5299-40a4-46e2-940a-ad906e44dd64/documents {
+    match /forumPosts/{document=**} {
+      allow read, write: if true;
+    }
+    match /dailyArticles/{document=**} {
+      allow read, write: if true;
+    }
+    match /userStates/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

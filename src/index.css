@@ -1,0 +1,554 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Global Theme Styles for Elegant 'Sleek Interface' Design Theme */
+
+body {
+  font-family: "Cairo", "Inter", sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.dark {
+  background-color: #09090b !important;
+  color: #f1f5f9 !important;
+}
+
+body.light {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Glassmorphism Cards: convert standard white boxes to high-end semi-transparencies */
+body.dark .bg-white {
+  background-color: rgba(18, 18, 21, 0.75) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 1rem !important; /* rounded-2xl override */
+}
+
+body.light .bg-white {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 1rem !important; /* rounded-2xl override */
+}
+
+/* Sub-panels inside glassmorphic cards */
+body.dark .bg-slate-50, 
+body.dark .bg-slate-50\/40, 
+body.dark .bg-slate-50\/50, 
+body.dark .bg-slate-100, 
+body.dark .bg-[#121215],
+body.dark .bg-slate-900,
+body.dark .bg-slate-950,
+body.dark .bg-indigo-50\/50, 
+body.dark .bg-indigo-50\/60, 
+body.dark .bg-rose-50, 
+body.dark .bg-emerald-50, 
+body.dark .bg-amber-50, 
+body.dark .bg-red-50, 
+body.dark .bg-emerald-50\/50 {
+  background-color: rgba(9, 9, 11, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: #cbd5e1 !important;
+}
+
+body.light .bg-slate-50, 
+body.light .bg-slate-50\/40, 
+body.light .bg-slate-50\/50, 
+body.light .bg-slate-100, 
+body.light .bg-[#121215],
+body.light .bg-[#121215]\/60,
+body.light .bg-[#121215]\/80,
+body.light .bg-slate-900,
+body.light .bg-slate-950,
+body.light .bg-slate-900\/60,
+body.light .bg-slate-900\/85,
+body.light .bg-indigo-50\/50, 
+body.light .bg-indigo-50\/60, 
+body.light .bg-rose-50, 
+body.light .bg-emerald-50, 
+body.light .bg-amber-50, 
+body.light .bg-red-50, 
+body.light .bg-emerald-50\/50 {
+  background-color: #f1f5f9 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #1e293b !important;
+}
+
+/* Badge colors to represent status elegantly on dark backgrounds */
+body.dark .bg-indigo-50, body.dark .bg-indigo-100, body.dark .bg-blue-50, body.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+body.light .bg-indigo-50, body.light .bg-indigo-100, body.light .bg-blue-50, body.light .bg-blue-100 {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+  color: #1d4ed8 !important;
+  border: 1px solid rgba(37, 99, 235, 0.15) !important;
+}
+
+body.dark .bg-emerald-50, body.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+body.light .bg-emerald-50, body.light .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.15) !important;
+}
+
+body.dark .bg-rose-50, body.dark .bg-rose-100, body.dark .bg-red-50, body.dark .bg-red-100 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  color: #f43f5e !important;
+  border: 1px solid rgba(244, 63, 94, 0.2) !important;
+}
+
+body.light .bg-rose-50, body.light .bg-rose-100, body.light .bg-red-50, body.light .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+  color: #b91c1c !important;
+  border: 1px solid rgba(239, 68, 68, 0.15) !important;
+}
+
+body.dark .bg-amber-50, body.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.2) !important;
+}
+
+body.light .bg-amber-50, body.light .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  color: #b45309 !important;
+  border: 1px solid rgba(245, 158, 11, 0.15) !important;
+}
+
+/* Neutral text correction for dark backgrounds */
+body.dark .text-slate-900, 
+body.dark .text-slate-800, 
+body.dark .text-slate-700, 
+body.dark .text-slate-600 {
+  color: #f8fafc !important;
+}
+
+body.dark .text-slate-500, 
+body.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+body.light .text-slate-900 {
+  color: #0f172a !important;
+}
+
+/* Base Light Theme Restyling - Standard Text & Layout utilities */
+body.light :is(.text-white, .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-350, .text-indigo-100, .text-indigo-200):not(pre *):not(code *):not(button):not(button *):not(a):not(a *):not(.text-white-always):not([class*="bg-indigo-605"]):not([class*="bg-indigo-600"] *):not([class*="bg-blue-"]):not([class*="bg-blue-"] *):not([class*="bg-emerald-"]):not([class*="bg-emerald-"] *):not([class*="bg-rose-"]):not([class*="bg-rose-"] *):not([class*="bg-gradient-"]):not([class*="bg-gradient-"] *):not(#welcome-banner *):not(.from-slate-900 *):not(.from-slate-950 *) {
+  color: #0f172a !important; /* Rich slate charcoal */
+}
+
+body.light :is(.text-slate-400, .text-slate-500, .text-indigo-300, .text-indigo-400, .text-emerald-300):not(pre *):not(code *):not(button):not(button *):not(a *):not(.text-white-always):not([class*="bg-indigo-"]):not([class*="bg-indigo-"] *):not([class*="bg-blue-"]):not([class*="bg-blue-"] *):not([class*="bg-emerald-"]):not([class*="bg-emerald-"] *):not([class*="bg-rose-"]):not([class*="bg-rose-"] *):not([class*="bg-gradient-"]):not([class*="bg-gradient-"] *):not(#welcome-banner *):not(.from-slate-900 *):not(.from-slate-950 *) {
+  color: #475569 !important; /* High-contrast steel icon/muted text */
+}
+
+body.light :is(.text-slate-600, .text-slate-700, .text-slate-755, .text-slate-705):not(pre *):not(code *):not(button):not(button *):not(a *):not(.text-white-always):not(#welcome-banner *):not(.from-slate-900 *):not(.from-slate-950 *) {
+  color: #1e293b !important; /* True readable dark gray */
+}
+
+/* Master Contrast Correction inside lensed/glassmorphic light panels */
+body.light :is(.bg-white, .bg-slate-50, .bg-slate-[850], .bg-slate-850, .bg-[#121215], .bg-[#121215]\/60, .bg-[#121215]\/80, .bg-slate-900, .bg-slate-950, .bg-indigo-50\/50, .bg-indigo-50\/60) :is(p, li, blockquote, label, span:not(.text-white-always):not([class*="bg-indigo-600"] *):not([class*="bg-blue-600"] *):not([class*="bg-emerald-600"] *):not(#welcome-banner *):not(.from-slate-900 *)) {
+  color: #1e293b !important;
+}
+
+body.light #create-post-panel label,
+body.light #create-post-panel .text-indigo-900,
+body.light #exercise-details-panel label,
+body.light #exercise-details-panel .text-indigo-900,
+body.light #exercise-details-panel .text-slate-600,
+body.light #exercise-details-panel li,
+body.light #playground-active-milestone .text-slate-600,
+body.light #playground-active-milestone .text-slate-900,
+body.light .markdown-body p,
+body.light .markdown-body li {
+  color: #1e293b !important;
+}
+
+/* Guarded contrast mappings for yellow/emerald elements under light mode */
+body.light :is(.text-emerald-400, .text-emerald-305):not(pre *):not(code *):not(button *):not(a *):not(.text-white-always):not([class*="bg-gradient-"]):not([class*="bg-gradient-"] *) {
+  color: #047857 !important; /* Deep vibrant emerald */
+}
+
+body.light :is(.text-amber-400, .text-yellow-400):not(pre *):not(code *):not(button *):not(a *):not(.text-white-always):not([class*="bg-gradient-"]):not([class*="bg-gradient-"] *) {
+  color: #b45309 !important; /* Beautiful deep amber */
+}
+
+body.light :is(.text-indigo-400, .text-indigo-300):not(pre *):not(code *):not(button *):not(a *):not(.text-white-always):not([class*="bg-gradient-"]):not([class*="bg-gradient-"] *) {
+  color: #2563eb !important; /* Deep royal blue */
+}
+
+/* Headings contrast tuning inside light-theme structures */
+body.light :is(h2, h3, h4, h5, h6):not(pre *):not(code *):not(button):not(button *):not([class*="bg-gradient-"] *):not(#welcome-banner *):not(.from-slate-900 *) {
+  color: #0f172a !important; /* Maximum legibility black titles */
+}
+
+body.light strong:not(pre *):not(code *):not(#welcome-banner *) {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+body.light .bg-slate-900 h4.text-amber-400,
+body.light .bg-slate-900 h3.text-slate-100,
+body.light .bg-slate-950 h3.text-slate-100,
+body.light .bg-slate-900 h2.text-indigo-400,
+body.light .bg-slate-950 h2.text-indigo-400 {
+  color: #0f172a !important;
+  border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Bulletproof active states & dark element keepers across BOTH systems */
+:is(body.light, body.dark) :is(.bg-blue-600, .bg-indigo-600, .bg-emerald-600, .bg-[indigo-600], .bg-red-650, .bg-rose-600, .bg-[#2563eb], .bg-slate-800, [class*="bg-slate-800"]) :is(span, p, li, label, strong, svg) {
+  color: #ffffff !important; /* Strictly lock text color to white inside solid primary blocks */
+}
+
+:is(body.light, body.dark) button.bg-blue-600,
+:is(body.light, body.dark) button.bg-blue-600 span,
+:is(body.light, body.dark) button.bg-blue-600 svg,
+:is(body.light, body.dark) button.bg-slate-800,
+:is(body.light, body.dark) button.bg-slate-800 span,
+:is(body.light, body.dark) button.bg-slate-800 svg,
+:is(body.light, body.dark) a.bg-blue-600,
+:is(body.light, body.dark) a.bg-blue-600 span {
+  color: #ffffff !important;
+}
+
+/* Maintain full visual glory of high-end dark gradient welcome banners & cards under both themes */
+:is(#welcome-banner, .from-slate-900, .from-slate-950) :is(h1, h2, h3, h4, p, span, li, label, strong, b, i, svg) {
+  color: #ffffff !important;
+}
+
+:is(#welcome-banner, .from-slate-900, .from-slate-950) .text-indigo-300 {
+  color: #93c5fd !important; /* Bright golden sky blue for maximum legibility */
+}
+
+:is(#welcome-banner, .from-slate-900, .from-slate-950) .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+
+/* PERSIST DIGITAL OBSIDIAN DARKNESS FOR CODE PLAYGROUNDS & SYNTAX BLOCKS */
+body.light pre,
+body.light code,
+body.light .markdown-body pre,
+body.light textarea[dir="ltr"],
+body.light textarea.font-mono,
+body.light #sandbox-code-editor,
+body.light [dir="ltr"].bg-slate-900,
+body.light [dir="ltr"].bg-slate-950,
+body.light .bg-slate-950.whitespace-pre,
+body.light .bg-slate-950.text-emerald-400,
+body.light .bg-slate-900 border.border-emerald-500\/30 {
+  background-color: #0c0c0e !important;
+  color: #34d399 !important; /* Luminous soft emerald syntax highlighting */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+body.light [dir="ltr"].bg-slate-900 span.text-slate-500,
+body.light [dir="ltr"].bg-slate-950 span.text-slate-500,
+body.light #sandbox-container span.text-slate-400 {
+  color: #64748b !important;
+}
+
+body.light [dir="ltr"].bg-slate-850,
+body.light [dir="ltr"] .bg-slate-850 {
+  background-color: #18181b !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Custom backgrounds for app components to scale nicely in light theme */
+body.light .bg-[#09090b] {
+  background-color: #f8fafc !important;
+}
+
+body.light .bg-[#121215] {
+  background-color: #ffffff !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light .bg-[#121215]\/80,
+body.light .bg-[#1c1c22],
+body.light .bg-[#121215]\/60,
+body.light .bg-slate-900\/80,
+body.light .bg-slate-900\/60,
+body.light .bg-slate-[850],
+body.light .bg-slate-850,
+body.light .bg-slate-950\/20,
+body.light .bg-slate-950\/10 {
+  background-color: #f8fafc !important;
+}
+
+body.light .bg-slate-900,
+body.light .bg-slate-950 {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+/* Map the main layout background dynamically based on the active theme */
+body.dark main {
+  background-color: #09090b !important;
+  background-image: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08) 0%, #09090b 55%) !important;
+}
+
+body.light main {
+  background-color: #f8fafc !important;
+  background-image: radial-gradient(circle at top right, rgba(37, 99, 235, 0.04) 0%, #f8fafc 65%) !important;
+}
+
+/* Specific Sidebar styles for Dark and Light Modes */
+body.light aside {
+  background-color: #ffffff !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light aside span {
+  color: #64748b !important;
+}
+
+body.light aside button:not(.bg-blue-600) {
+  color: #475569 !important;
+}
+
+body.light aside button:not(.bg-blue-600):hover {
+  background-color: rgba(37, 99, 235, 0.06) !important;
+  color: #1d4ed8 !important;
+}
+
+body.light header {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+}
+
+body.light header span.bg-clip-text {
+  background-image: none !important;
+  color: #0f172a !important;
+}
+
+body.light header .bg-slate-800\/80 {
+  background-color: #f1f5f9 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a !important;
+}
+
+body.light header .text-white {
+  color: #0f172a !important;
+}
+
+body.light header span.text-indigo-100 {
+  color: #1e293b !important;
+}
+
+body.light footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* Primary Accents re-routing (convert Indigos to glowing futuristic Blues) */
+.bg-indigo-600, 
+.bg-indigo-500, 
+.bg-indigo-700 {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.hover\:bg-indigo-500:hover, 
+.hover\:bg-indigo-600:hover,
+.hover\:bg-indigo-750:hover {
+  background-color: #1d4ed8 !important;
+}
+
+body.dark .text-indigo-600, 
+body.dark .text-indigo-500, 
+body.dark .text-indigo-700 {
+  color: #60a5fa !important;
+}
+
+body.light .text-indigo-600, 
+body.light .text-indigo-500, 
+body.light .text-indigo-700 {
+  color: #2563eb !important;
+}
+
+/* Global button focus and interactive smoothness */
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Clean Custom Scrollbars for dark mode minimalism */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+body.light ::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+body.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+body.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Ensure inputs/selects are gorgeous dark/light slots */
+body.dark input[type="text"], 
+body.dark input[type="email"], 
+body.dark textarea, 
+body.dark select {
+  background-color: rgba(9, 9, 11, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+  border-radius: 0.75rem !important;
+  transition: all 0.25s ease !important;
+}
+
+body.light input[type="text"], 
+body.light input[type="email"], 
+body.light textarea, 
+body.light select {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 0.75rem !important;
+  transition: all 0.25s ease !important;
+}
+
+/* Input placeholder text contrast enhancement */
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+  color: #4b5563 !important;
+}
+
+body.light input::placeholder,
+body.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+body.dark input[type="text"]:focus, 
+body.dark input[type="email"]:focus, 
+body.dark textarea:focus, 
+body.dark select:focus {
+  border-color: #2563eb !important;
+  background-color: rgba(9, 9, 11, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25) !important;
+  outline: none !important;
+}
+
+body.light input[type="text"]:focus, 
+body.light input[type="email"]:focus, 
+body.light textarea:focus, 
+body.light select:focus {
+  border-color: #2563eb !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+  outline: none !important;
+}
+
+/* Override borders specifically */
+body.dark .border-slate-100, 
+body.dark .border-slate-200, 
+body.dark .border-slate-350, 
+body.dark .border-indigo-100, 
+body.dark .border-indigo-500\/20,
+body.dark .border-indigo-500/10 {
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+body.light .border-slate-100, 
+body.light .border-slate-200, 
+body.light .border-slate-300,
+body.light .border-slate-350, 
+body.light .border-white\/5,
+body.light .border-indigo-100, 
+body.light .border-indigo-500\/20,
+body.light .border-indigo-500/10 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Markdown and Pre styling */
+pre, code {
+  font-family: var(--font-mono) !important;
+}
+
+.markdown-body pre {
+  background-color: #121215 !important;
+}
+
+/* Custom classes for absolute legibility across dark and light themes */
+
+/* Define text-slate-350 globally */
+.text-slate-350 {
+  color: #cbd5e1 !important;
+}
+body.light .text-slate-350 {
+  color: #475569 !important;
+}
+
+/* Fix background opacity overlays under dark mode to prevent white-on-white */
+body.dark :is(.bg-white\/80, .bg-white\/90, .bg-white\/75, .bg-white\/60, .bg-white\/50) {
+  background-color: rgba(30, 41, 59, 0.6) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark :is(.bg-white\/80, .bg-white\/90, .bg-white\/75, .bg-white\/60, .bg-white\/50) :is(span, p, li, strong, svg, label) {
+  color: #f8fafc !important;
+}
+
+/* Fix disabled buttons/states visibility so they don't lock into terrible white-on-gray */
+button:disabled, button[disabled],
+input:disabled, textarea:disabled, select:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+
+/* Make sure active elements always pop under both modes */
+body.light .bg-slate-300 {
+  background-color: #cbd5e1 !important;
+}
+body.dark .bg-slate-300 {
+  background-color: #3f3f46 !important;
+}

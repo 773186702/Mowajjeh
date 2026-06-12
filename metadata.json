@@ -1,0 +1,6 @@
+{
+  "name": "Mowajjeh Tech Guide",
+  "description": "An interactive technical coaching and career readiness platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

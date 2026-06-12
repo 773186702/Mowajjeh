@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "UserCareerState": {
+      "title": "UserCareerState",
+      "description": "User career readiness index, current track, experience level and distraction logs",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The Firebase Authentication UID of the owner" },
+        "currentTrack": { "type": "string", "enum": ["backend", "frontend", "mobile", "algorithms_ds", "entrepreneur"] },
+        "experienceLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "streak": { "type": "integer" },
+        "lastProgressDate": { "type": "string", "format": "date-time" },
+        "completedMilestones": { "type": "array" },
+        "dailyGoals": { "type": "array" },
+        "distractionLogs": { "type": "array" }
+      },
+      "required": ["userId", "streak"]
+    },
+    "CareerRoadmap": {
+      "title": "CareerRoadmap",
+      "description": "A tailored technical learning pathway containing structured milestones",
+      "type": "object",
+      "properties": {
+        "track": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "level": { "type": "string" },
+        "milestones": { "type": "array" }
+      },
+      "required": ["track", "title"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Community discussion posts mapping to careers, algorithms, OOP or workspace habits",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "votes": { "type": "integer" },
+        "comments": { "type": "array" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "content", "category", "authorName", "votes"]
+    },
+    "DailyArticle": {
+      "title": "DailyArticle",
+      "description": "Inspirational educational articles selected to build discipline and clean code",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "readTime": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content"]
+    }
+  },
+  "firestore": {
+    "/userStates/{userId}": {
+      "schema": "UserCareerState",
+      "description": "Authenticated user career readiness data"
+    },
+    "/userStates/{userId}/customRoadmaps/{trackId}": {
+      "schema": "CareerRoadmap",
+      "description": "User specific custom generated roadmaps based on their training"
+    },
+    "/forumPosts/{postId}": {
+      "schema": "ForumPost",
+      "description": "Global community forum discussion posts"
+    },
+    "/dailyArticles/{articleId}": {
+      "schema": "DailyArticle",
+      "description": "Daily curated reading materials to motivate students"
+    }
+  }
+}
